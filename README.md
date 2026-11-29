@@ -6,8 +6,14 @@ Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma) modular ope
 
 ## Usage
 
-```bash
-sigmaos-lutris --help
+```sh
+usage: sigmaos-lutris <command> [args]
+commands:
+  add <slug> <name> <runner> <install-dir>
+  remove <slug>
+  playtime <slug> <minutes>
+  list
+  get <slug>
 ```
 
 ## Development
