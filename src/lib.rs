@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Lutris integration: manage game runners and library.
 
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum LutrisError {
@@ -42,10 +42,18 @@ pub struct LutrisGame {
 
 impl LutrisGame {
     pub fn new(slug: &str, name: &str, runner: Runner, install_dir: &str) -> Self {
-        Self { slug: slug.to_string(), name: name.to_string(), runner, install_dir: install_dir.to_string(), playtime_minutes: 0 }
+        Self {
+            slug: slug.to_string(),
+            name: name.to_string(),
+            runner,
+            install_dir: install_dir.to_string(),
+            playtime_minutes: 0,
+        }
     }
 
-    pub fn add_playtime(&mut self, minutes: u64) { self.playtime_minutes += minutes; }
+    pub fn add_playtime(&mut self, minutes: u64) {
+        self.playtime_minutes += minutes;
+    }
 }
 
 pub struct LutrisManager {
@@ -53,26 +61,41 @@ pub struct LutrisManager {
 }
 
 impl LutrisManager {
-    pub fn new() -> Self { Self { games: Vec::new() } }
+    pub fn new() -> Self {
+        Self { games: Vec::new() }
+    }
 
-    pub fn add_game(&mut self, g: LutrisGame) { self.games.push(g); }
+    pub fn add_game(&mut self, g: LutrisGame) {
+        self.games.push(g);
+    }
 
     pub fn get_game(&self, slug: &str) -> Result<&LutrisGame, LutrisError> {
-        self.games.iter().find(|g| g.slug == slug)
+        self.games
+            .iter()
+            .find(|g| g.slug == slug)
             .ok_or_else(|| LutrisError::GameNotFound(slug.to_string()))
     }
 
-    pub fn list_games(&self) -> &[LutrisGame] { &self.games }
+    pub fn list_games(&self) -> &[LutrisGame] {
+        &self.games
+    }
 
     pub fn remove_game(&mut self, slug: &str) -> Result<(), LutrisError> {
-        let pos = self.games.iter().position(|g| g.slug == slug)
+        let pos = self
+            .games
+            .iter()
+            .position(|g| g.slug == slug)
             .ok_or_else(|| LutrisError::GameNotFound(slug.to_string()))?;
         self.games.remove(pos);
         Ok(())
     }
 }
 
-impl Default for LutrisManager { fn default() -> Self { Self::new() } }
+impl Default for LutrisManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -106,7 +129,12 @@ mod tests {
     fn test_remove_game_aaa() {
         // Arrange
         let mut mgr = LutrisManager::new();
-        mgr.add_game(LutrisGame::new("doom", "DOOM", Runner::Native, "/games/doom"));
+        mgr.add_game(LutrisGame::new(
+            "doom",
+            "DOOM",
+            Runner::Native,
+            "/games/doom",
+        ));
         // Act
         mgr.remove_game("doom").unwrap();
         // Assert
@@ -152,7 +180,10 @@ mod tests {
         mgr.remove_game("g1").unwrap();
         // Assert
         assert!(mgr.list_games().is_empty());
-        assert!(matches!(mgr.remove_game("g1"), Err(LutrisError::GameNotFound(_))));
+        assert!(matches!(
+            mgr.remove_game("g1"),
+            Err(LutrisError::GameNotFound(_))
+        ));
     }
 
     #[test]
@@ -169,7 +200,9 @@ mod tests {
         // Arrange
         let mgr = LutrisManager::new();
         // Act / Assert
-        assert!(matches!(mgr.get_game("missing"), Err(LutrisError::GameNotFound(_))));
+        assert!(matches!(
+            mgr.get_game("missing"),
+            Err(LutrisError::GameNotFound(_))
+        ));
     }
-
 }

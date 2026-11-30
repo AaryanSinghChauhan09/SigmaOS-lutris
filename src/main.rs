@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -75,7 +77,9 @@ fn main() {
         match args[0].as_str() {
             "add" => {
                 if args.len() != 5 {
-                    return Err("usage: sigmaos-lutris add <slug> <name> <runner> <install-dir>".into());
+                    return Err(
+                        "usage: sigmaos-lutris add <slug> <name> <runner> <install-dir>".into(),
+                    );
                 }
                 let g = LutrisGame::new(&args[1], &args[2], parse_runner(&args[3])?, &args[4]);
                 let _ = manager(&games).get_game(&args[1]); // duplicate ok: upsert semantics
@@ -99,7 +103,9 @@ fn main() {
                     return Err("usage: sigmaos-lutris playtime <slug> <minutes>".into());
                 }
                 let mins: u64 = args[2].parse().map_err(|_| "invalid minutes".to_string())?;
-                let g = games.iter_mut().find(|g| g.slug == args[1])
+                let g = games
+                    .iter_mut()
+                    .find(|g| g.slug == args[1])
                     .ok_or_else(|| format!("game '{}' not found", args[1]))?;
                 g.add_playtime(mins);
                 save(&games)?;
@@ -107,7 +113,13 @@ fn main() {
             }
             "list" => {
                 for g in manager(&games).list_games() {
-                    println!("{} [{}] {} ({}min)", g.slug, g.runner.as_str(), g.name, g.playtime_minutes);
+                    println!(
+                        "{} [{}] {} ({}min)",
+                        g.slug,
+                        g.runner.as_str(),
+                        g.name,
+                        g.playtime_minutes
+                    );
                 }
                 if games.is_empty() {
                     println!("(no games)");
