@@ -122,4 +122,54 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(LutrisError::GameNotFound(_))));
     }
+
+    #[test]
+    fn test_runner_as_str_values_aaa() {
+        // Arrange / Assert
+        assert_eq!(Runner::Wine.as_str(), "wine");
+        assert_eq!(Runner::Steam.as_str(), "steam");
+        assert_eq!(Runner::Native.as_str(), "native");
+        assert_eq!(Runner::DOSBox.as_str(), "dosbox");
+    }
+
+    #[test]
+    fn test_playtime_accumulates_aaa() {
+        // Arrange
+        let mut g = LutrisGame::new("game", "Game", Runner::Wine, "/games/game");
+        // Act
+        g.add_playtime(30);
+        g.add_playtime(45);
+        // Assert
+        assert_eq!(g.playtime_minutes, 75);
+    }
+
+    #[test]
+    fn test_remove_game_then_not_found_aaa() {
+        // Arrange
+        let mut mgr = LutrisManager::new();
+        mgr.add_game(LutrisGame::new("g1", "Game One", Runner::Native, "/g1"));
+        // Act
+        mgr.remove_game("g1").unwrap();
+        // Assert
+        assert!(mgr.list_games().is_empty());
+        assert!(matches!(mgr.remove_game("g1"), Err(LutrisError::GameNotFound(_))));
+    }
+
+    #[test]
+    fn test_game_initial_playtime_zero_aaa() {
+        // Arrange / Act
+        let g = LutrisGame::new("g", "G", Runner::DOSBox, "/g");
+        // Assert
+        assert_eq!(g.playtime_minutes, 0);
+        assert_eq!(g.install_dir, "/g");
+    }
+
+    #[test]
+    fn test_get_game_not_found_aaa() {
+        // Arrange
+        let mgr = LutrisManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.get_game("missing"), Err(LutrisError::GameNotFound(_))));
+    }
+
 }
