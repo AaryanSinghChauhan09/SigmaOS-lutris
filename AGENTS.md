@@ -11,3 +11,7 @@
 ## Component
 
 Category: app-environment
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-lutris-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
