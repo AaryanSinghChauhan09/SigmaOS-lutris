@@ -1,6 +1,6 @@
 ---
 name: sigmaos-lutris-maintenance
-description: Maintain SigmaOS-lutris (system): Lutris game launcher management for SigmaOS
+description: "Maintain SigmaOS-lutris (system): Lutris game launcher management for SigmaOS"
 ---
 
 # SigmaOS-lutris Maintenance & Parity Skill
