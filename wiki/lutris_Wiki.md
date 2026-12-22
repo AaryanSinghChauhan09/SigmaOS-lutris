@@ -6,7 +6,7 @@ Lutris game launcher management for SigmaOS
 
 SigmaOS-lutris is a SigmaOS component. **Category:** app-environment
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-lutris`
 
 **Depends on:** (none)
 

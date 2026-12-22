@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "app-environment"
 description = "Lutris game launcher management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-lutris"]
+depends_on = []
+
 [maturity]
 status = "implemented"
