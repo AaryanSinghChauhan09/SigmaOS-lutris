@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-lutris"
 version = "0.1.0"
-category = "app-environment"
+category = "Applications"
 description = "Lutris game launcher management for SigmaOS"
 language = "rust"
 license = "GPL-3.0-or-later"
