@@ -9,4 +9,4 @@ provides = ["sigmaos-lutris"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
