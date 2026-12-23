@@ -3,6 +3,7 @@ name = "SigmaOS-lutris"
 version = "0.1.0"
 category = "app-environment"
 description = "Lutris game launcher management for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-lutris"]
